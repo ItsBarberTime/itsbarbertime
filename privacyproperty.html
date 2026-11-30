@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Property Time — Privacy Policy</title>
-<meta name="description" content="Privacy policy for the Property Time app for iPhone and Android.">
+<title>Property Time — Support &amp; Privacy</title>
+<meta name="description" content="Help, contact and privacy policy for the Property Time app.">
 <style>
   :root { --bg:#111111; --panel:#1b1b1b; --ink:#f2f2f2; --mute:#a3a3a3; --line:#2c2c2c; --orange:#ff7a1a; }
   * { box-sizing:border-box; }
@@ -12,21 +12,82 @@
   main { max-width:760px; margin:0 auto; padding:48px 20px 72px; }
   .brand { display:flex; align-items:center; gap:10px; font-weight:800; font-size:20px; margin-bottom:28px; }
   .brand span { color:var(--orange); font-weight:400; }
-  h1 { font-size:clamp(30px,6vw,42px); line-height:1.1; margin:0 0 8px; }
+  h1 { font-size:clamp(30px,6vw,42px); line-height:1.1; margin:0 0 12px; }
   h2 { font-size:21px; margin:36px 0 8px; padding-top:20px; border-top:1px solid var(--line); }
   p, li { color:#d9d9d9; }
+  .contact { background:var(--panel); border-left:4px solid var(--orange); border-radius:8px; padding:18px 20px; margin:24px 0; }
+  .contact p { margin:0; color:var(--ink); }
+  .btn { display:inline-block; margin-top:12px; background:var(--orange); color:#111; font-weight:700; text-decoration:none; padding:12px 20px; border-radius:8px; }
+  a { color:var(--orange); }
+  details { border-bottom:1px solid var(--line); padding:14px 0; }
+  summary { cursor:pointer; font-weight:600; color:var(--ink); }
+  details p { margin:10px 0 0; }
+  footer { margin-top:48px; color:var(--mute); font-size:14px; }
+
+  html { scroll-behavior:smooth; scroll-padding-top:84px; }
+  .top { position:sticky; top:0; z-index:5; background:rgba(17,17,17,.94); backdrop-filter:blur(8px); border-bottom:1px solid var(--line); }
+  .top .in { max-width:760px; margin:0 auto; padding:12px 20px; display:flex; align-items:center; gap:18px; }
+  .top .brand { margin:0; flex:1; }
+  .top a.tab { color:var(--ink); text-decoration:none; font-weight:600; padding:8px 12px; border-radius:8px; border:1px solid var(--line); }
+  .top a.tab:hover { border-color:var(--orange); color:var(--orange); }
+  section + section { margin-top:64px; padding-top:40px; border-top:2px solid var(--line); }
   .date { color:var(--mute); margin:0 0 24px; }
   .summary { background:var(--panel); border-left:4px solid var(--orange); border-radius:8px; padding:16px 20px; margin:24px 0; }
   .summary p { margin:0; color:var(--ink); }
-  a { color:var(--orange); }
   ul { padding-left:22px; }
-  footer { margin-top:48px; color:var(--mute); font-size:14px; }
 </style>
 </head>
 <body>
-<main>
+<header class="top"><div class="in">
   <div class="brand">Property <span>Time</span></div>
+  <a class="tab" href="#support">Support</a>
+  <a class="tab" href="#privacy">Privacy</a>
+</div></header>
+<main>
+<section id="support">
+  <h1>Support</h1>
+  <p>Need help with Property Time, found a bug, or have an idea for a feature? We'd like to hear from you.</p>
 
+  <div class="contact">
+    <p><strong>Email us</strong> and we'll get back to you as soon as we can.</p>
+    <a class="btn" href="mailto:propertytimeapp@gmail.com?subject=Property%20Time%20support">propertytimeapp@gmail.com</a>
+  </div>
+
+  <h2>Common questions</h2>
+
+  <details>
+    <summary>Do I need an account?</summary>
+    <p>No. Property Time has no sign-up or login. Open the app and start analyzing.</p>
+  </details>
+  <details>
+    <summary>Where are my saved properties stored?</summary>
+    <p>Only on your phone. They're never uploaded anywhere. If you delete the app, your saved properties are deleted too.</p>
+  </details>
+  <details>
+    <summary>Does the app work without internet?</summary>
+    <p>Yes. Every calculator works fully offline.</p>
+  </details>
+  <details>
+    <summary>Can I type math into the money fields?</summary>
+    <p>Yes. For example, enter monthly rents as 1650*12 + 1500*12 and the app adds them up for you.</p>
+  </details>
+  <details>
+    <summary>I'm analyzing a U.S. property. Which settings should I use?</summary>
+    <p>On the Rental tab, choose Commercial and U.S. (monthly) compounding. Residential uses Canadian down-payment and mortgage-insurance rules.</p>
+  </details>
+  <details>
+    <summary>How do I start over?</summary>
+    <p>On the Rental tab, tap Reset to go back to the sample numbers. Saved properties can be removed in the Compare tab.</p>
+  </details>
+  <details>
+    <summary>Are the results financial advice?</summary>
+    <p>No. Results are estimates to help you analyze deals, not financial, tax or legal advice. Check important numbers with your lender, accountant or agent.</p>
+  </details>
+
+    <p>Property Time collects no personal data. See the <a href="#privacy">privacy policy</a> below.</p>
+</section>
+
+<section id="privacy">
   <h1>Privacy Policy</h1>
   <p class="date">Effective date: November 29, 2026</p>
 
@@ -66,8 +127,9 @@
 
   <h2>Contact us</h2>
   <p>If you have questions about this policy or the app, email us at
-    <!-- Replace both copies of the address below with your own support email -->
-    <a href="mailto:support@example.com">support@example.com</a>.</p>
+    <a href="mailto:propertytimeapp@gmail.com">propertytimeapp@gmail.com</a>.</p>
+
+  </section>
 
   <footer>© 2026 Property Time. All rights reserved.</footer>
 </main>
