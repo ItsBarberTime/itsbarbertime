@@ -10,7 +10,7 @@
 <meta name="apple-itunes-app" content="app-id=6795333085">
 <meta property="og:title" content="It's Barber Time">
 <meta property="og:description" content="Download and book your cut on the Barber Time app.">
-<meta property="og:image" content="https://www.itsbarbertime.com/assets/og.jpg">
+<meta property="og:image" content="https://www.itsbarbertime.com/assets/og-v2.jpg">
 <meta property="og:url" content="https://www.itsbarbertime.com/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="assets/favicon.png">
@@ -260,9 +260,16 @@ footer a { text-decoration: none; } footer a:hover { color: var(--cream); }
 .rv { transition: transform 1s cubic-bezier(.2,.8,.2,1); }
 .rv.pre { transform: translateY(40px); }
 
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
-  .rv.pre { transform: none; }
+/* laptop screens: fit the top section in one screen */
+@media (min-width: 901px) and (max-height: 900px) {
+  .hero h1 { font-size: clamp(3rem, min(6.6vw, 10.5vh), 7rem); margin-top: 10px; }
+  .biglogo { width: clamp(110px, 17vh, 170px); }
+  .hero .lead { margin-top: 16px; font-size: 1.08rem; }
+  .stage { height: min(600px, calc(100vh - 170px)); }
+  .hero .phone { --w: min(262px, calc((100vh - 200px) * .46)); --h: calc(var(--w) * 2.173); --r: 40px; }
+  .hero .ring { width: min(500px, calc(100vh - 150px)); height: min(500px, calc(100vh - 150px)); }
+  .hero .stores { margin-top: 8px; }
+  .hero { padding-block: 20px 24px; }
 }
 </style>
 </head>
@@ -456,7 +463,7 @@ footer a { text-decoration: none; } footer a:hover { color: var(--cream); }
 
 <script>
 (() => {
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const reduce = false; // always animate (Windows 'animation effects off' was freezing the page)
   const IOS = 'https://apps.apple.com/app/its-barbertime-booking/id6795333085';
   const AND = 'https://play.google.com/store/apps/details?id=com.itsbarbertime.booking';
 
