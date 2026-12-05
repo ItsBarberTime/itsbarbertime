@@ -1,169 +1,598 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta
-      name="description"
-      content="Download the Barbertime app now and experience the convenience of booking your haircut appointment online."
-    />
-    <title>Its Barber Time | Download Our Online Booking App</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700&display=swap"
-      rel="stylesheet"
-    />
-    <link rel="stylesheet" href="styles.css" />
-  </head>
-  <body>
-    <header class="topbar">
-      <div class="brand-block">
-        <a class="brand" href="#">Its Barber Time</a>
-        <span class="est">Est. 2007</span>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>It's Barber Time</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Download the Barber Time app and book your cut in seconds. Cutting since 2007. On iPhone and Android.">
+<meta name="theme-color" content="#0E0C0A">
+<meta name="apple-itunes-app" content="app-id=6795333085">
+<meta property="og:title" content="It's Barber Time">
+<meta property="og:description" content="Download and book your cut on the Barber Time app.">
+<meta property="og:image" content="https://www.itsbarbertime.com/assets/og.jpg">
+<meta property="og:url" content="https://www.itsbarbertime.com/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..900&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+/* Layout: one big 3D phone, the numbers, the two shops. Shop-sign type, one orange. */
+:root {
+  --ink: #0E0C0A;
+  --char: #17130F;
+  --line: rgba(255, 228, 205, 0.12);
+  --cream: #F7EFE6;
+  --muted: #A99A8B;
+  --orange: #F2741F;
+  --orange-hot: #FF9147;
+  --display: 'Archivo', 'Arial Black', 'Helvetica Neue', Arial, sans-serif;
+  --body: 'Manrope', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+  --bar: 0px; /* height of the mobile download bar */
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--ink); color: var(--cream); font: 500 17px/1.6 var(--body); -webkit-font-smoothing: antialiased; overflow-x: hidden; padding-bottom: var(--bar); }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 60; background: var(--ink); }
+img { max-width: 100%; display: block; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--orange-hot); outline-offset: 3px; border-radius: 8px; }
+.wrap { max-width: 1180px; margin: 0 auto; padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); }
+.kicker { font: 700 12px/1 var(--mono); letter-spacing: .24em; text-transform: uppercase; color: var(--orange); }
+h1, h2, h3 { font-family: var(--display); font-weight: 900; margin: 0; text-wrap: balance; }
+p { margin: 0; }
+.grain { position: relative; }
+.grain::after { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .07; mix-blend-mode: overlay; z-index: 0;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='160' height='160' filter='url(%23n)'/></svg>"); }
+
+/* ---------- nav ---------- */
+.nav { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 50; background: color-mix(in srgb, var(--ink) 70%, transparent); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid var(--line); }
+.nav .wrap { display: flex; align-items: center; height: 68px; gap: 16px; }
+.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font: 900 1.12rem/1 var(--display); font-stretch: 115%; }
+.brand img { width: 38px; height: 38px; object-fit: contain; }
+.brand small { display: block; font: 700 10px/1.5 var(--mono); letter-spacing: .2em; color: var(--muted); }
+.nav .links { margin-left: auto; display: flex; align-items: center; gap: 22px; }
+.nav .links a:not(.btn) { text-decoration: none; color: var(--muted); font-weight: 700; font-size: .95rem; }
+.nav .links a:not(.btn):hover { color: var(--cream); }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; text-decoration: none; font: 800 1rem/1 var(--body); border-radius: 999px; padding: 14px 22px; transition: transform .2s, background .2s, box-shadow .2s; }
+.btn-orange { background: var(--orange); color: #1B0B00; box-shadow: 0 12px 30px -12px rgba(242,116,31,.8); }
+.btn-orange:hover { transform: translateY(-2px); background: var(--orange-hot); }
+@media (max-width: 720px) { .nav .links a:not(.btn) { display: none; } }
+
+/* ---------- store buttons ---------- */
+.stores { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; max-width: 470px; width: 100%; }
+.store { position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center; gap: 10px; min-width: 0; padding: 16px 14px; border-radius: 18px; text-decoration: none; transition: transform .2s, box-shadow .2s; isolation: isolate; }
+.store.ios { background: #fff; color: #000; box-shadow: 0 0 0 1px rgba(255,255,255,.5), 0 14px 34px -10px rgba(255,255,255,.45); }
+.store.and { background: var(--orange); color: #1B0B00; box-shadow: 0 0 0 1px rgba(255,180,120,.6), 0 14px 34px -8px rgba(242,116,31,.85); animation: glow 2.6s ease-in-out infinite; }
+.store.ios { animation: glowW 2.6s ease-in-out infinite 1.3s; }
+@keyframes glow { 50% { box-shadow: 0 0 0 1px rgba(255,180,120,.8), 0 16px 46px -4px rgba(242,116,31,1); } }
+@keyframes glowW { 50% { box-shadow: 0 0 0 1px rgba(255,255,255,.8), 0 16px 46px -6px rgba(255,255,255,.7); } }
+/* a light sweep across every download button (white ones get a warm sweep so it shows) */
+.store::after, .dlbar a::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: linear-gradient(105deg, transparent 30%, rgba(255,255,255,.9) 50%, transparent 70%); transform: translateX(-130%); animation: shine 3.2s ease-in-out infinite; }
+.store.ios::after, .dlbar .ios::after { background: linear-gradient(105deg, transparent 30%, rgba(242,116,31,.38) 50%, transparent 70%); }
+.store.and::after, .dlbar .and::after { animation-delay: .25s; }
+@keyframes shine { 0%, 45% { transform: translateX(-130%); } 80%, 100% { transform: translateX(130%); } }
+.store:hover { transform: translateY(-3px) scale(1.02); }
+.store svg { width: 30px; height: 30px; flex: none; }
+.store.ios svg { color: #000 !important; }
+.store span { display: flex; flex-direction: column; line-height: 1.05; text-align: left; min-width: 0; }
+.store small { font-size: .74rem; font-weight: 700; opacity: .75; white-space: nowrap; }
+.store b { font: 900 1.35rem/1.1 var(--body); white-space: nowrap; }
+@media (max-width: 420px) { .store { padding: 14px 8px; gap: 7px; } .store svg { width: 24px; height: 24px; } .store b { font-size: 1.12rem; } .store small { font-size: .68rem; } }
+
+/* ---------- hero ---------- */
+.hero { overflow: clip; isolation: isolate; padding-block: clamp(30px, 6vw, 70px) 30px; }
+.hero::before { content: ""; position: absolute; inset: 0; z-index: -1;
+  background: radial-gradient(42% 50% at 70% 48%, rgba(242,116,31,.5), transparent 70%), radial-gradient(30% 30% at 8% 10%, rgba(242,116,31,.12), transparent 70%); }
+.hero .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: center; position: relative; z-index: 1; }
+.hero h1 { font-size: clamp(3.4rem, 9vw, 8rem); font-stretch: 120%; line-height: .84; letter-spacing: -.01em; margin-top: 18px; }
+.hero h1 .l { display: block; overflow: hidden; padding-bottom: .05em; }
+.hero h1 .l > span { display: inline-block; animation: rise 1s cubic-bezier(.2,.8,.2,1) both; }
+.hero h1 .l:nth-child(2) > span { animation-delay: .09s; }
+.hero h1 .l:nth-child(3) > span { animation-delay: .18s; color: var(--orange); }
+@keyframes rise { from { transform: translateY(105%); } }
+.hero .lead { color: var(--muted); font-size: 1.18rem; max-width: 26em; margin-top: 24px; }
+.hero h1, .hero .lead { text-shadow: 0 2px 24px rgba(0,0,0,.75), 0 1px 3px rgba(0,0,0,.6); }
+.hero .lead { color: rgba(245,238,228,.88); }
+.hero-right { display: flex; flex-direction: column; align-items: center; min-width: 0; }
+.hero-right .stage { width: 100%; }
+.hero .stores { margin-top: 18px; position: relative; z-index: 2; }
+/* haircut photos slowly fading one into the next behind the logo, melting into the dark page */
+.bgshow { position: absolute; inset: 0 auto 0 0; width: 58%; z-index: -2; overflow: hidden;
+  -webkit-mask: linear-gradient(90deg, #000 55%, transparent 100%); mask: linear-gradient(90deg, #000 55%, transparent 100%); }
+.bgshow img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 35%; opacity: 0; transform: scale(1.08); transition: opacity 1.8s ease, transform 7s ease-out; filter: contrast(1.05) saturate(1.05); }
+.bgshow img.on { opacity: .9; transform: scale(1); }
+.bgshow::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(14,12,10,.2), rgba(14,12,10,.15) 35%, rgba(14,12,10,.6) 70%, var(--ink)); }
+@media (max-width: 900px) {
+  .bgshow { bottom: auto; width: 100%; height: min(520px, 66vh); -webkit-mask: linear-gradient(180deg, #000 70%, transparent); mask: linear-gradient(180deg, #000 70%, transparent); }
+  .bgshow img { width: 100%; height: 100%; }
+}
+.biglogo { position: relative; z-index: 1; width: clamp(170px, 17vw, 230px); height: auto; filter: drop-shadow(0 18px 40px rgba(242,116,31,.45)); animation: logoin 1.1s cubic-bezier(.2,.8,.2,1) both; }
+@keyframes logoin { from { transform: scale(.6) rotate(-30deg); opacity: 0; } }
+@media (max-width: 900px) { .hero .wrap { grid-template-columns: 1fr; } .hero .wrap > div:first-child { display: flex; flex-direction: column; align-items: center; text-align: center; } .hero .lead { margin-inline: auto; } .hero .stores { justify-content: center; } }
+
+/* ---------- haircut strip ---------- */
+.cuts { position: relative; padding-block: 26px; background: var(--char); border-bottom: 1px solid var(--line); }
+.cuts .track { display: flex; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; cursor: grab; -webkit-overflow-scrolling: touch; }
+.cuts .track::-webkit-scrollbar { display: none; }
+.cuts .track.dragging { cursor: grabbing; }
+.cuts .set { flex: none; }
+.cuts img { -webkit-user-drag: none; user-select: none; }
+.cuts .arrow { position: absolute; top: 50%; z-index: 2; width: 48px; height: 48px; margin-top: -24px; border-radius: 50%; border: 1px solid rgba(255,255,255,.25); background: rgba(14,12,10,.7); color: var(--cream); font: 800 1.3rem/1 var(--body); cursor: pointer; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); transition: background .2s; }
+.cuts .arrow:hover { background: var(--orange); color: #1B0B00; }
+.cuts .prev { left: max(16px, env(safe-area-inset-left, 0px)); } .cuts .next { right: max(16px, env(safe-area-inset-right, 0px)); }
+@media (hover: none) { .cuts .arrow { display: none; } }
+.cuts .set { display: flex; gap: 14px; padding-right: 14px; }
+.cuts img { height: clamp(260px, 30vw, 380px); width: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 20px; border: 1px solid var(--line); }
+@keyframes slide { to { transform: translateX(-50%); } }
+
+/* ---------- 3D phone ---------- */
+.stage { position: relative; height: 680px; perspective: 1700px; display: grid; place-items: center; touch-action: pan-y; cursor: grab; user-select: none; -webkit-user-select: none; }
+.stage.dragging { cursor: grabbing; }
+.stage img { -webkit-user-drag: none; pointer-events: none; }
+.ring { position: absolute; width: 580px; height: 580px; animation: turn 40s linear infinite; opacity: .85; }
+.ring text { font: 900 23px var(--display); font-stretch: 110%; letter-spacing: 3px; fill: var(--cream); }
+@keyframes turn { to { transform: rotate(360deg); } }
+.phone { --w: 300px; --h: 652px; --d: 18px; --r: 48px; position: relative; width: var(--w); height: var(--h); transform-style: preserve-3d; will-change: transform; }
+.phone > * { position: absolute; inset: 0; border-radius: var(--r); backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.phone .front *, .phone .back * { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+/* iPhone Safari can let the screen show through the back while spinning: only the face toward you is drawn */
+.phone.showback .front, .phone:not(.showback) .back { visibility: hidden; }
+.phone .edge { backface-visibility: visible; background: linear-gradient(90deg, #3b332c, #74685c 18%, #2a241f 50%, #74685c 82%, #3b332c); }
+.phone .front { transform: translateZ(calc(var(--d) / 2 + .5px)); background: #050505; padding: 11px; box-shadow: inset 0 0 0 1.5px #5d544b, inset 0 0 0 3px #111; }
+.phone .back { transform: rotateY(180deg) translateZ(calc(var(--d) / 2 + .5px)); background: linear-gradient(145deg, #FF8C3F, #E2560D 55%, #B9420A); box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.25); display: grid; place-items: center; }
+.phone .back img { width: 46%; border-radius: 22%; filter: drop-shadow(0 0 1.5px #000) drop-shadow(0 0 1.5px #000) drop-shadow(0 0 16px rgba(0,0,0,.85)) drop-shadow(0 0 34px rgba(0,0,0,.5)); }
+.dtoday { container-type: inline-size; padding: 0 8%; display: flex !important; flex-direction: column; align-items: center; justify-content: center; gap: 10px; text-align: center; background: radial-gradient(80% 60% at 50% 35%, #4a2208, #120804 70%) !important; }
+.dtoday .icon { position: static; width: 46%; height: auto; opacity: 1; border-radius: 22%; filter: drop-shadow(0 0 2px #000) drop-shadow(0 14px 34px rgba(242,116,31,.55)); animation: bob 3s ease-in-out infinite; }
+.dtoday b { font: 800 6.4cqi/1 var(--body); color: var(--muted); margin-top: 4px; }
+.dtoday strong { font: 900 15cqi/.92 var(--display); font-stretch: 112%; max-width: 100%; color: var(--cream); margin-bottom: 8px; }
+.dtoday .mini { display: flex; align-items: center; gap: 8px; width: 74%; justify-content: center; padding: 4.2cqi 0; font-size: 5.6cqi !important; border-radius: 12px; background: #000; border: 1px solid rgba(255,255,255,.2); color: #fff; font: 800 .82rem/1 var(--body); }
+.dtoday .mini svg { width: 16px; height: 16px; }
+@keyframes bob { 50% { transform: translateY(-8px); } }
+.phone .back .cam { position: absolute; top: 18px; left: 18px; width: 108px; height: 108px; border-radius: 32px; background: rgba(0,0,0,.28); box-shadow: inset 0 0 0 1px rgba(255,255,255,.18); }
+.phone .back .cam i { position: absolute; width: 40px; height: 40px; border-radius: 50%; background: radial-gradient(circle at 40% 35%, #3a4660, #07090d 60%); box-shadow: 0 0 0 4px #1b1b1d; }
+.phone .back .cam i:nth-child(1) { top: 10px; left: 10px; } .phone .back .cam i:nth-child(2) { top: 58px; left: 10px; } .phone .back .cam i:nth-child(3) { top: 34px; left: 58px; }
+.phone .back .est { position: absolute; bottom: 36px; font: 700 11px/1 var(--mono); letter-spacing: .3em; color: rgba(0,0,0,.45); }
+.screen { position: relative; width: 100%; height: 100%; border-radius: calc(var(--r) - 11px); overflow: hidden; background: #0d0d10; }
+.screen img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; opacity: 0; transition: opacity .6s; }
+.screen img.on { opacity: 1; }
+.island { position: absolute; top: 21px; left: 50%; width: 94px; height: 27px; transform: translateX(-50%); background: #000; border-radius: 20px; z-index: 3; }
+.glare { position: absolute; inset: 11px; border-radius: calc(var(--r) - 11px); pointer-events: none; z-index: 4; background: linear-gradient(115deg, rgba(255,255,255,.17) 0%, rgba(255,255,255,0) 32%, rgba(255,255,255,0) 70%, rgba(255,255,255,.06) 100%); }
+.btn-side { position: absolute; width: 4px; border-radius: 3px; background: #4a413a; }
+.shadow { position: absolute; bottom: 0; left: 50%; width: 280px; height: 44px; transform: translateX(-50%); background: radial-gradient(closest-side, rgba(0,0,0,.8), transparent); filter: blur(6px); }
+@media (max-width: 900px) { .stage { height: 600px; } .phone { --w: 262px; --h: 570px; --r: 42px; } .ring { width: 490px; height: 490px; } }
+@media (max-width: 420px) { .stage { height: 540px; } .phone { --w: 236px; --h: 513px; --r: 38px; } .ring { width: 420px; height: 420px; } }
+
+/* ---------- barber pole ---------- */
+.pole { height: 12px; background: repeating-linear-gradient(-45deg, #E8402A 0 12px, #fff 12px 24px, #2F5BD8 24px 36px, #fff 36px 48px); background-size: 67.9px 12px; animation: pole 2.2s linear infinite; }
+@keyframes pole { to { background-position: 67.9px 0; } }
+
+/* ---------- numbers ---------- */
+.nums { padding-block: clamp(60px, 9vw, 110px); }
+.nums { overflow: clip; }
+.dl { position: relative; text-align: center; isolation: isolate; }
+.dl .burst { position: absolute; left: 50%; top: 42%; width: min(720px, 120vw); aspect-ratio: 1; transform: translate(-50%, -50%) scale(.4); z-index: -1; opacity: 0; border-radius: 50%;
+  background: repeating-conic-gradient(rgba(242,116,31,.16) 0 6deg, transparent 6deg 18deg); -webkit-mask: radial-gradient(closest-side, #000 30%, transparent); mask: radial-gradient(closest-side, #000 30%, transparent); transition: transform 2.4s cubic-bezier(.2,.8,.2,1), opacity 1s; }
+.dl.go .burst { transform: translate(-50%, -50%) scale(1); opacity: 1; animation: turn 60s linear infinite; }
+.odo, .dl .plus { font: 900 clamp(5rem, 19vw, 13rem)/1 var(--display); font-stretch: 125%; letter-spacing: -.02em; font-style: normal; }
+.odo { display: inline-flex; vertical-align: top; }
+.odo .d { display: inline-block; height: 1em; overflow: hidden; }
+.odo .d > span { display: flex; flex-direction: column; transition: transform 2.4s cubic-bezier(.16,.9,.2,1); }
+.odo .d > span > span { height: 1em; }
+.odo .c { display: inline-block; }
+.dl .plus { color: var(--orange); display: inline-block; transform: scale(0); transition: transform .6s cubic-bezier(.3,1.6,.5,1) 2.5s; vertical-align: top; }
+.dl.go .plus, .dl.static .plus { transform: none; }
+.dl > span { display: block; margin-top: 10px; font: 700 13px/1.4 var(--mono); letter-spacing: .24em; text-transform: uppercase; color: var(--muted); }
+
+/* ---------- locations ---------- */
+.locs { padding-block: 20px clamp(70px, 9vw, 110px); }
+.locs h2 { font-size: clamp(2.6rem, 6.6vw, 5.2rem); font-stretch: 118%; line-height: .9; margin-top: 14px; }
+.loc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; margin-top: 36px; }
+.loc { position: relative; border-radius: 28px; overflow: hidden; background: var(--char); border: 2px solid var(--orange); box-shadow: 0 0 0 5px rgba(242,116,31,.12), 0 24px 60px -24px rgba(242,116,31,.55); display: flex; flex-direction: column; isolation: isolate; transition: transform .3s, box-shadow .3s; }
+.loc:hover { transform: translateY(-4px); box-shadow: 0 0 0 6px rgba(242,116,31,.2), 0 30px 70px -24px rgba(242,116,31,.75); }
+.loc .shot { position: relative; aspect-ratio: 4 / 3; overflow: hidden; border-bottom: 2px solid var(--orange); }
+.loc .shot img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s cubic-bezier(.2,.8,.2,1); }
+.loc:hover .shot img { transform: scale(1.06); }
+.loc .tag { position: absolute; left: 14px; bottom: 14px; padding: 8px 12px; border-radius: 999px; background: var(--orange); color: #1B0B00; font: 800 .8rem/1 var(--body); box-shadow: 0 8px 20px -6px rgba(0,0,0,.6); }
+.loc .body { padding: 26px; display: grid; gap: 14px; }
+.loc .where { display: inline-flex; align-items: center; gap: 8px; font: 700 11px/1 var(--mono); letter-spacing: .2em; text-transform: uppercase; color: var(--orange); }
+.loc .where::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #4ADE80; box-shadow: 0 0 0 4px rgba(74,222,128,.2); }
+.loc h3 { font-size: clamp(2rem, 4vw, 2.8rem); font-stretch: 112%; line-height: .95; }
+.loc .row { display: flex; flex-wrap: wrap; gap: 10px; }
+.btn-glass { background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.22); color: var(--cream); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+.btn-glass:hover { background: rgba(255,255,255,.18); transform: translateY(-2px); }
+.btn svg { width: 18px; height: 18px; }
+/* a street map for a shop without its own photo */
+.map { position: relative; height: 190px; background: #1c1712; overflow: hidden; border-bottom: 1px solid var(--line); }
+.map .grid { position: absolute; inset: -40%; background-image: linear-gradient(rgba(255,228,205,.05) 1px, transparent 1px), linear-gradient(90deg, rgba(255,228,205,.05) 1px, transparent 1px); background-size: 38px 38px; transform: rotate(-16deg); }
+.road { position: absolute; left: -30%; right: -30%; top: 52%; height: 34px; margin-top: -17px; background: #3a3129; box-shadow: inset 0 0 0 2px #4a3f35; }
+.road::after { content: ""; position: absolute; left: 0; right: 0; top: 50%; border-top: 2px dashed rgba(242,195,74,.5); }
+.road span { position: absolute; top: 50%; transform: translateY(-50%); font: 700 10px/1 var(--mono); letter-spacing: .16em; text-transform: uppercase; color: rgba(255,240,225,.75); background: #3a3129; padding: 2px 6px; z-index: 1; }
+.road.r1 { transform: rotate(-10deg); } .road.r2 { transform: rotate(70deg); }
+.road.r1 span { left: 60%; } .road.r2 span { left: 28%; }
+.pin { position: absolute; left: 50%; top: 52%; width: 52px; height: 52px; margin: -60px 0 0 -26px; border-radius: 50% 50% 50% 0; transform: rotate(-45deg); background: var(--orange); box-shadow: 0 12px 24px -6px rgba(0,0,0,.7); animation: hover 2.8s ease-in-out infinite; }
+.pin::after { content: ""; position: absolute; inset: 15px; border-radius: 50%; background: #1b0b00; }
+.pin-ring { position: absolute; left: 50%; top: 52%; width: 24px; height: 10px; margin: 4px 0 0 -12px; border-radius: 50%; border: 2px solid var(--orange); animation: pulse 2.2s ease-out infinite; }
+@keyframes hover { 50% { transform: rotate(-45deg) translate(5px, -5px); } }
+@keyframes pulse { from { transform: scale(1); opacity: 1; } to { transform: scale(5); opacity: 0; } }
+@media (max-width: 820px) { .loc-grid { grid-template-columns: 1fr; } .map { height: 160px; } }
+
+/* ---------- download ---------- */
+.get { overflow: clip; isolation: isolate; padding-block: clamp(70px, 9vw, 110px); background: linear-gradient(180deg, var(--ink), #1f1007 55%, #2d1405); }
+.get .wrap { display: grid; grid-template-columns: 1.1fr .9fr; align-items: center; gap: 30px; position: relative; z-index: 1; }
+.get h2 { font-size: clamp(3rem, 8vw, 6.6rem); font-stretch: 122%; line-height: .86; margin-top: 14px; }
+.get h2 em { font-style: normal; color: var(--orange); }
+.get .lead { color: var(--muted); font-size: 1.15rem; margin-top: 20px; max-width: 26em; }
+.get .stores { margin-top: 28px; }
+.qrs { display: flex; gap: 14px; margin-top: 28px; }
+.qr { background: #fff; color: #111; border-radius: 18px; padding: 10px 10px 6px; text-align: center; width: 136px; }
+.qr img { width: 100%; image-rendering: pixelated; }
+.qr b { font: 800 .82rem/1.8 var(--body); }
+@media (max-width: 900px) { .get .wrap { grid-template-columns: 1fr; } .qrs { display: none; } }
+
+/* ---------- footer ---------- */
+footer { border-top: 1px solid var(--line); padding-block: 36px; color: var(--muted); font-size: .92rem; }
+footer .wrap { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 28px 40px; align-items: start; }
+footer .fcol { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+footer .fcol b { color: var(--cream); font-weight: 800; font-size: .95rem; margin-bottom: 2px; }
+footer a { text-decoration: none; } footer a:hover { color: var(--cream); }
+
+/* ---------- download bar, always on screen on phones ---------- */
+.dlbar { display: none; }
+@media (max-width: 760px) {
+  :root { --bar: calc(78px + env(safe-area-inset-bottom, 0px)); }
+  .dlbar { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; position: fixed; left: 0; right: 0; bottom: 0; z-index: 70;
+    padding: 10px max(12px, env(safe-area-inset-right, 0px)) calc(10px + env(safe-area-inset-bottom, 0px)) max(12px, env(safe-area-inset-left, 0px));
+    background: color-mix(in srgb, var(--ink) 82%, transparent); backdrop-filter: blur(16px) saturate(1.5); -webkit-backdrop-filter: blur(16px) saturate(1.5); border-top: 1px solid var(--line); }
+  .dlbar a { position: relative; overflow: hidden; isolation: isolate; display: flex; align-items: center; justify-content: center; gap: 8px; min-width: 0; height: 56px; border-radius: 16px; text-decoration: none; font: 800 .95rem/1.1 var(--body); }
+  .dlbar a span { display: flex; flex-direction: column; text-align: left; }
+  .dlbar a small { font-size: .68rem; font-weight: 600; opacity: .8; }
+  .dlbar a svg { width: 22px; height: 22px; flex: none; }
+  .dlbar .ios { background: #fff; color: #000; }
+  .dlbar .and { background: var(--orange); color: #1B0B00; }
+}
+
+/* entrance on scroll: slides in from a visible resting place */
+.rv { transition: transform 1s cubic-bezier(.2,.8,.2,1); }
+.rv.pre { transform: translateY(40px); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+  .rv.pre { transform: none; }
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="apple" viewBox="0 0 24 24"><path fill="currentColor" d="M16.37 12.57c-.02-2.33 1.9-3.45 1.99-3.5-1.08-1.590-2.77-1.8-3.37-1.83-1.43-.15-2.8.84-3.53.84-.73 0-1.85-.82-3.04-.8-1.56.02-3 .91-3.81 2.31-1.62 2.82-.41 7 1.17 9.29.77 1.12 1.69 2.38 2.9 2.33 1.16-.05 1.6-.75 3-.75 1.41 0 1.8.75 3.03.73 1.25-.02 2.04-1.14 2.81-2.26.88-1.3 1.25-2.55 1.27-2.62-.03-.01-2.43-.93-2.42-3.74zM14.06 5.73c.64-.78 1.08-1.86.96-2.94-.93.04-2.05.62-2.72 1.4-.6.69-1.12 1.79-.98 2.85 1.04.08 2.1-.53 2.74-1.31z"/></symbol>
+  <symbol id="play" viewBox="0 0 24 24"><path fill="#00D7FE" d="M3.6 1.8 13.5 12 3.6 22.2c-.4-.2-.6-.6-.6-1.1V2.9c0-.5.2-.9.6-1.1z"/><path fill="#FFCE00" d="M17 8.4 13.5 12l3.5 3.6 4-2.3c1.1-.6 1.1-1.9 0-2.6z"/><path fill="#00F076" d="M3.6 1.8c.3-.2.8-.2 1.3.1L17 8.4 13.5 12z"/><path fill="#FF3A44" d="M13.5 12 17 15.6 4.9 22.1c-.5.3-1 .3-1.3.1z"/></symbol>
+  <symbol id="nav" viewBox="0 0 24 24"><path fill="currentColor" d="M21 3 3 10.5l7.4 2.1L12.5 20z"/></symbol>
+</svg>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="It's Barber Time home"><img src="assets/logo.png" alt="" width="38" height="38"><span>Barber Time<small>EST. 2007</small></span></a>
+    <div class="links">
+      <a href="#locations">Locations</a>
+      <a href="#download">Download</a>
+      <a class="btn btn-orange book-link" href="#download">Book now</a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero grain">
+    <div class="bgshow" aria-hidden="true">
+      <img src="assets/cut-2.jpg" alt="" decoding="async" class="on">
+      <img src="assets/cut-4.jpg" alt="" decoding="async">
+      <img src="assets/cut-6.jpg" alt="" decoding="async">
+      <img src="assets/cut-1.jpg" alt="" decoding="async">
+      <img src="assets/cut-5.jpg" alt="" decoding="async">
+      <img src="assets/cut-8.jpg" alt="" decoding="async">
+      <img src="assets/cut-3.jpg" alt="" decoding="async">
+      <img src="assets/cut-7.jpg" alt="" decoding="async">
+    </div>
+    <div class="wrap">
+      <div>
+        <img class="biglogo" src="assets/logo.png" alt="Barber Time, established 2007" width="220" height="220">
+        <h1>
+          <span class="l"><span>Download</span></span>
+          <span class="l"><span>&amp; book</span></span>
+          <span class="l"><span>on the app.</span></span>
+        </h1>
+        <p class="lead">Pick your shop, your barber and your time, all in the Barber Time app for iPhone and Android.</p>
       </div>
-
-      <div class="nav-right">
-        <a
-          class="nav-cta"
-          href="https://apps.apple.com/app/its-barbertime-booking/id6795333085"
-          target="_blank"
-          rel="noreferrer"
-        >
-          Download for Apple
-        </a>
-        <a
-          class="nav-cta"
-          href="https://play.google.com/store/apps/details?id=com.itsbarbertime.booking&hl=en_US"
-          target="_blank"
-          rel="noreferrer"
-        >
-          Download for Android
-        </a>
-
-        <div class="menu">
-          <button
-            class="menu-toggle"
-            id="menuToggle"
-            aria-haspopup="true"
-            aria-expanded="false"
-            aria-controls="menuPanel"
-          >
-            Menu
-            <svg class="menu-icon" viewBox="0 0 20 20" aria-hidden="true">
-              <path d="M5 7.5L10 12.5L15 7.5" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-          </button>
-          <div class="menu-panel" id="menuPanel" role="menu">
-            <a role="menuitem" href="#locations">Locations</a>
-            <a role="menuitem" href="#contact">Contact</a>
-            <a role="menuitem" href="policy.html">Privacy Policy</a>
-            <a role="menuitem" href="policy.html">Terms of Service</a>
-            <a role="menuitem" href="delete-account.html">Account Deletion</a>
-            <a role="menuitem" href="support.html">Support</a>
-            <a role="menuitem" href="deentime-privacy.html">DeenTime Privacy</a>
-            <a role="menuitem" href="privacyproperty.html">PropertyTime Privacy</a>
-          </div>
+      <div class="hero-right">
+      <div class="stage" id="heroStage">
+        <svg class="ring" viewBox="0 0 560 560" aria-hidden="true">
+          <defs><path id="circ" d="M280,280 m-250,0 a250,250 0 1,1 500,0 a250,250 0 1,1 -500,0"/></defs>
+          <text><textPath href="#circ" textLength="1566" lengthAdjust="spacing">DOWNLOAD &amp; BOOK · BARBER TIME · EST. 2007 · DOWNLOAD &amp; BOOK · BARBER TIME · EST. 2007 · </textPath></text>
+        </svg>
+        <div class="phone" data-phone id="heroPhone">
+          <div class="front"><div class="screen" id="heroScreen">
+            <img class="on" src="assets/screen-home.jpg" alt="The Barber Time app home screen">
+            <img src="assets/screen-services.jpg" alt="The Barber Time services screen with prices by barber">
+          </div><div class="island"></div><div class="glare"></div></div>
+          <div class="back"><div class="cam"><i></i><i></i><i></i></div><img class="appmark" src="assets/app-icon.png" alt=""><span class="est">EST. 2007</span></div>
+        </div>
+        <div class="shadow"></div>
+      </div>
+      <div class="stores">
+          <a class="store ios" href="https://apps.apple.com/app/its-barbertime-booking/id6795333085" target="_blank" rel="noopener">
+            <svg aria-hidden="true"><use href="#apple"/></svg><span><small>Download for</small><b>iPhone</b></span>
+          </a>
+          <a class="store and" href="https://play.google.com/store/apps/details?id=com.itsbarbertime.booking" target="_blank" rel="noopener">
+            <svg aria-hidden="true"><use href="#play"/></svg><span><small>Download for</small><b>Android</b></span>
+          </a>
         </div>
       </div>
-    </header>
+    </div>
+  </section>
 
-    <main>
-      <section class="hero">
-        <div class="hero-content">
-          <img class="logo" src="bbtapplogo.PNG" alt="Its Barber Time logo" />
+  <div class="pole" aria-hidden="true"></div>
 
-          <h1>Book with our app</h1>
-          <p>
-            Download the Barber Time app to easily book appointments, manage your
-            bookings, and stay updated with the latest offers and promotions at our
-            barbershop. Experience convenient scheduling and personalized grooming
-            services with the Barber Time booking app.
-          </p>
+  <section class="cuts" aria-label="Haircuts at Barber Time">
+    <button class="arrow prev" type="button" aria-label="Previous photos">&larr;</button>
+    <button class="arrow next" type="button" aria-label="Next photos">&rarr;</button>
+    <div class="track" tabindex="0"><div class="set"><img src="assets/cut-1.jpg" alt="A fresh cut at Barber Time" loading="lazy" draggable="false"><img src="assets/cut-2.jpg" alt="A fresh cut at Barber Time" loading="lazy" draggable="false"><img src="assets/cut-3.jpg" alt="A fresh cut at Barber Time" loading="lazy" draggable="false"><img src="assets/cut-4.jpg" alt="A fresh cut at Barber Time" loading="lazy" draggable="false"><img src="assets/cut-5.jpg" alt="A fresh cut at Barber Time" loading="lazy" draggable="false"><img src="assets/cut-6.jpg" alt="A fresh cut at Barber Time" loading="lazy" draggable="false"><img src="assets/cut-7.jpg" alt="A fresh cut at Barber Time" loading="lazy" draggable="false"><img src="assets/cut-8.jpg" alt="A fresh cut at Barber Time" loading="lazy" draggable="false"></div><div class="set" aria-hidden="true"><img src="assets/cut-1.jpg" alt="" loading="lazy" draggable="false"><img src="assets/cut-2.jpg" alt="" loading="lazy" draggable="false"><img src="assets/cut-3.jpg" alt="" loading="lazy" draggable="false"><img src="assets/cut-4.jpg" alt="" loading="lazy" draggable="false"><img src="assets/cut-5.jpg" alt="" loading="lazy" draggable="false"><img src="assets/cut-6.jpg" alt="" loading="lazy" draggable="false"><img src="assets/cut-7.jpg" alt="" loading="lazy" draggable="false"><img src="assets/cut-8.jpg" alt="" loading="lazy" draggable="false"></div></div>
+  </section>
 
-          <div class="stats">
-            <div class="stat-card">
-              <strong>2,499+</strong>
-              <span>Cuts delivered</span>
+  <section class="nums" aria-label="App downloads">
+    <div class="wrap">
+      <div class="dl rv">
+        <div class="burst" aria-hidden="true"></div>
+        <b class="odo" data-odo="2500" aria-label="2,500 plus">2,500</b><i class="plus">+</i>
+        <span>App downloads and counting</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="locs" id="locations">
+    <div class="wrap">
+      <p class="kicker">Locations</p>
+      <h2>Find a shop.<br>Book in the app.</h2>
+      <div class="loc-grid">
+        <article class="loc rv">
+          <div class="shot"><img src="assets/shop-castor.jpg" alt="The Barber Time shop at 7065 Castor Ave, with its lit sign and barber poles" loading="lazy"><span class="tag">7065 Castor Ave</span></div>
+          <div class="map" aria-hidden="true"><div class="grid"></div>
+            <div class="road r1"><span>Castor Ave</span></div><div class="road r2"><span>Princeton Ave</span></div>
+            <div class="pin-ring"></div><div class="pin"></div>
+          </div>
+          <div class="body">
+            <span class="where">Open · Book in the app</span>
+            <h3>Castor &amp; Princeton</h3>
+            <div class="row">
+              <a class="btn btn-orange" href="https://www.google.com/maps/search/?api=1&amp;query=Barber%20Time%20Castor%20Ave%20%26%20Princeton%20Ave%20Philadelphia%20PA" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#nav"/></svg>Directions</a>
+              <a class="btn btn-glass book-link" href="#download">Book now</a>
             </div>
           </div>
-
-          <div class="buttons">
-            <a
-              class="button"
-              href="https://apps.apple.com/app/its-barbertime-booking/id6795333085"
-              target="_blank"
-              rel="noreferrer"
-            >
-              Download for iPhone
-            </a>
-            <a
-              class="button secondary"
-              href="https://play.google.com/store/apps/details?id=com.itsbarbertime.booking&hl=en_US"
-              target="_blank"
-              rel="noreferrer"
-            >
-              Download for Android
-            </a>
+        </article>
+        <article class="loc rv">
+          <div class="shot"><img src="assets/shop-frankford.jpg" alt="The Barber Time shop on the corner of Frankford Ave and Rhawn St" loading="lazy"><span class="tag">Frankford Ave &amp; Rhawn St</span></div>
+          <div class="map" aria-hidden="true"><div class="grid"></div>
+            <div class="road r1"><span>Frankford Ave</span></div><div class="road r2"><span>Rhawn St</span></div>
+            <div class="pin-ring"></div><div class="pin"></div>
           </div>
-        </div>
-
-        <div class="gallery" aria-label="Barbertime gallery">
-          <img src="IMG_4078.jpg" alt="Barber cutting a client's hair" />
-          <img src="IMG_4079 (1).jpg" alt="Finished fade haircut at Barber Time" />
-          <img src="IMG_4081.jpg" alt="Barber Time shop interior" />
-        </div>
-      </section>
-
-      <section class="locations" id="locations">
-        <h2>Our locations</h2>
-        <div class="location-grid">
-          <article>
-            <h3>Castor &amp; Princeton</h3>
-            <iframe
-              title="Map for Castor & Princeton"
-              src="https://www.google.com/maps?q=BarberTime%20Castor%20%26%20Princeton&output=embed"
-              loading="lazy"
-              referrerpolicy="no-referrer-when-downgrade"
-            ></iframe>
-          </article>
-          <article>
+          <div class="body">
+            <span class="where">Open · Book in the app</span>
             <h3>Frankford &amp; Rhawn</h3>
-            <iframe
-              title="Map for Frankford & Rhawn"
-              src="https://www.google.com/maps?q=BarberTime%20Frankford%20%26%20Rhawn&output=embed"
-              loading="lazy"
-              referrerpolicy="no-referrer-when-downgrade"
-            ></iframe>
-          </article>
+            <div class="row">
+              <a class="btn btn-orange" href="https://www.google.com/maps/search/?api=1&amp;query=Barber%20Time%20Frankford%20Ave%20%26%20Rhawn%20St%20Philadelphia%20PA" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#nav"/></svg>Directions</a>
+              <a class="btn btn-glass book-link" href="#download">Book now</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="get grain" id="download">
+    <div class="wrap">
+      <div class="rv">
+        <p class="kicker">Download &amp; book</p>
+        <h2>Your next cut is <em>one tap</em> away.</h2>
+        <p class="lead">Get the app, pick a time, and you're booked. Scan with your phone's camera or tap your store.</p>
+        <div class="stores">
+          <a class="store ios" href="https://apps.apple.com/app/its-barbertime-booking/id6795333085" target="_blank" rel="noopener">
+            <svg aria-hidden="true"><use href="#apple"/></svg><span><small>Download for</small><b>iPhone</b></span>
+          </a>
+          <a class="store and" href="https://play.google.com/store/apps/details?id=com.itsbarbertime.booking" target="_blank" rel="noopener">
+            <svg aria-hidden="true"><use href="#play"/></svg><span><small>Download for</small><b>Android</b></span>
+          </a>
         </div>
-      </section>
+        <div class="qrs">
+          <div class="qr"><img src="assets/qr_ios.png" alt="QR code for the App Store"><b>iPhone</b></div>
+          <div class="qr"><img src="assets/qr_android.png" alt="QR code for Google Play"><b>Android</b></div>
+        </div>
+      </div>
+      <div class="stage" id="getStage">
+        <div class="phone" data-phone id="getPhone">
+          <div class="front"><div class="screen dtoday">
+            <img class="icon" src="assets/app-icon.png" alt="The Barber Time app icon">
+            <b>Barber Time</b>
+            <strong>Download<br>today</strong>
+            <span class="mini"><svg aria-hidden="true"><use href="#apple"/></svg>App Store</span>
+            <span class="mini"><svg aria-hidden="true"><use href="#play"/></svg>Google Play</span>
+          </div><div class="island"></div><div class="glare"></div></div>
+          <div class="back"><div class="cam"><i></i><i></i><i></i></div><img class="appmark" src="assets/app-icon.png" alt=""><span class="est">EST. 2007</span></div>
+        </div>
+        <div class="shadow"></div>
+      </div>
+    </div>
+  </section>
+</main>
 
-      <section class="contact" id="contact">
-        <h2>Contact us</h2>
-        <p>For any questions or inquiries, fill in the form below.</p>
-        <form>
-          <label class="field">
-            <span>Your name</span>
-            <input type="text" name="name" placeholder="Jane Doe" required />
-          </label>
-          <label class="field">
-            <span>Your email</span>
-            <input type="email" name="email" placeholder="jane@example.com" required />
-          </label>
-          <label class="field">
-            <span>Your message</span>
-            <textarea name="message" placeholder="How can we help?" required></textarea>
-          </label>
-          <button type="submit">Send message</button>
-        </form>
-      </section>
-    </main>
+<footer>
+  <div class="wrap">
+    <div class="fcol">
+      <b>It's Barber Time</b>
+      <span>© 2007–2026 · 215-722-TIME</span>
+    </div>
+    <nav class="fcol" aria-label="Barber Time legal and support">
+      <b>Barber Time app</b>
+      <a href="https://www.itsbarbertime.com/policy.html">Privacy Policy</a>
+      <a href="https://www.itsbarbertime.com/policy.html">Terms</a>
+      <a href="https://www.itsbarbertime.com/support.html">Support</a>
+      <a href="https://www.itsbarbertime.com/delete-account.html">Delete account</a>
+    </nav>
+    <nav class="fcol" aria-label="Our other apps">
+      <b>Our other apps</b>
+      <a href="https://www.itsbarbertime.com/deentime-privacy.html">Deen Time · Privacy &amp; Support</a>
+      <a href="https://www.itsbarbertime.com/privacyproperty.html">Property Time · Privacy &amp; Support</a>
+    </nav>
+  </div>
+</footer>
 
-    <footer class="footer">
-      <p>&copy; 2026 Its Barber Time. Book your next cut with the app.</p>
-    </footer>
+<!-- On phones: download buttons that never leave the screen. -->
+<div class="dlbar">
+  <a class="ios" href="https://apps.apple.com/app/its-barbertime-booking/id6795333085" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#apple"/></svg><span><small>Download for</small>iPhone</span></a>
+  <a class="and" href="https://play.google.com/store/apps/details?id=com.itsbarbertime.booking" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#play"/></svg><span><small>Download for</small>Android</span></a>
+</div>
 
-    <script src="script.js"></script>
-  </body>
+<script>
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const IOS = 'https://apps.apple.com/app/its-barbertime-booking/id6795333085';
+  const AND = 'https://play.google.com/store/apps/details?id=com.itsbarbertime.booking';
+
+  // "Book now" goes straight to the right store on a phone (booking happens in the app).
+  const ua = navigator.userAgent;
+  const store = /iPhone|iPad|iPod/.test(ua) ? IOS : /Android/.test(ua) ? AND : null;
+  if (store) document.querySelectorAll('.book-link').forEach((a) => { a.href = store; a.target = '_blank'; a.rel = 'noopener'; });
+
+  // Thick metal edge for each phone, built from stacked layers, plus side buttons.
+  document.querySelectorAll('[data-phone]').forEach((ph) => {
+    const n = 14;
+    for (let i = 0; i < n; i++) { const e = document.createElement('div'); e.className = 'edge'; e.style.transform = `translateZ(${(i / (n - 1) - 0.5) * 18}px)`; ph.prepend(e); }
+    [['left', 120, 36], ['left', 174, 62], ['left', 248, 62], ['right', 194, 94]].forEach(([side, top, h]) => {
+      const b = document.createElement('i'); b.className = 'btn-side'; Object.assign(b.style, { [side]: '-4px', top: top + 'px', height: h + 'px' }); ph.appendChild(b);
+    });
+  });
+
+  let px = 0, py = 0;
+  addEventListener('pointermove', (e) => { px = e.clientX / innerWidth - 0.5; py = e.clientY / innerHeight - 0.5; }, { passive: true });
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const ease = (p) => 1 - Math.pow(1 - p, 3);
+  const hero = document.getElementById('heroPhone'), heroStage = document.getElementById('heroStage');
+  const get = document.getElementById('getPhone'), getStage = document.getElementById('getStage');
+  const shots = [...document.querySelectorAll('#heroScreen img')];
+
+  // Every few seconds the hero phone spins all the way round and comes back on the next screen.
+  let spin = 0, spinNow = 0, shot = 0;
+  if (!reduce) setInterval(() => {
+    if (heroDrag.down || Math.abs(heroDrag.v) > 0.4) return;
+    spin += 360;
+    setTimeout(() => { shots[shot].classList.remove('on'); shot = (shot + 1) % shots.length; shots[shot].classList.add('on'); }, 450);
+  }, 5200);
+
+  // Drag a phone sideways to spin it; let go and it keeps turning, then settles on its front or back.
+  const spinner = (stage) => {
+    const st = { y: 0, x: 0, v: 0, down: false, lx: 0, ly: 0, id: null };
+    stage.addEventListener('pointerdown', (e) => { st.down = true; st.v = 0; st.lx = e.clientX; st.ly = e.clientY; st.id = e.pointerId; stage.setPointerCapture(e.pointerId); stage.classList.add('dragging'); });
+    stage.addEventListener('pointermove', (e) => {
+      if (!st.down || e.pointerId !== st.id) return;
+      const dx = e.clientX - st.lx, dy = e.clientY - st.ly; st.lx = e.clientX; st.ly = e.clientY;
+      st.y += dx * 0.7; st.v = dx * 0.7; st.x = clamp(st.x - dy * 0.4, -35, 35);
+    });
+    const up = () => { st.down = false; stage.classList.remove('dragging'); };
+    stage.addEventListener('pointerup', up); stage.addEventListener('pointercancel', up);
+    st.step = () => {
+      if (st.down) return;
+      if (Math.abs(st.v) > 0.4) { st.y += st.v; st.v *= 0.94; }
+      else { st.v = 0; st.y += (Math.round(st.y / 180) * 180 - st.y) * 0.08; }
+      st.x *= 0.92;
+    };
+    return st;
+  };
+  const heroDrag = spinner(heroStage), getDrag = spinner(getStage);
+
+  const frame = (t) => {
+    const s = t / 1000;
+    heroDrag.step(); getDrag.step();
+    spinNow += (spin - spinNow) * 0.045;
+    const hr = heroStage.getBoundingClientRect();
+    const hp = clamp(-hr.top / hr.height, 0, 1);
+    const hy = -20 + px * 18 + Math.sin(s * .7) * 6 + spinNow + heroDrag.y;
+    hero.classList.toggle('showback', Math.cos(hy * Math.PI / 180) < 0);
+    hero.style.transform = `translateY(${Math.sin(s * 1.1) * 12 - hp * 60}px) rotateX(${8 - py * 10 + Math.sin(s * .9) * 2 + heroDrag.x}deg) rotateY(${hy}deg) rotateZ(${-2 + Math.sin(s * .6)}deg)`;
+    const gr = getStage.getBoundingClientRect();
+    const gp = ease(clamp(1 - (gr.top - innerHeight * 0.1) / innerHeight, 0, 1));
+    const gy = -150 + gp * 168 + px * 14 + getDrag.y;
+    get.classList.toggle('showback', Math.cos(gy * Math.PI / 180) < 0);
+    get.style.transform = `translateY(${Math.sin(s * 1.05) * 10 + (1 - gp) * 90}px) rotateX(${8 - py * 8 + getDrag.x}deg) rotateY(${gy}deg)`;
+    if (!reduce) requestAnimationFrame(frame);
+  };
+  if (reduce) { frame(0); addEventListener('scroll', () => frame(0), { passive: true }); } else requestAnimationFrame(frame);
+
+  // The downloads number rolls up like an odometer the first time it's seen.
+  const dl = document.querySelector('.dl'), odo = document.querySelector('.odo');
+  if (odo && !reduce && 'IntersectionObserver' in window) {
+    const txt = (+odo.dataset.odo).toLocaleString('en-US');
+    odo.textContent = '';
+    const cols = [];
+    [...txt].forEach((ch, i) => {
+      if (!/\d/.test(ch)) { const c = document.createElement('span'); c.className = 'c'; c.textContent = ch; odo.appendChild(c); return; }
+      const d = document.createElement('span'); d.className = 'd'; d.setAttribute('aria-hidden', 'true');
+      const strip = document.createElement('span');
+      for (let k = 0; k < 30; k++) { const n = document.createElement('span'); n.textContent = k % 10; strip.appendChild(n); }
+      strip.style.transitionDuration = (1.6 + i * 0.25) + 's';
+      d.appendChild(strip); odo.appendChild(d); cols.push([strip, 20 + +ch]);
+    });
+    const io3 = new IntersectionObserver((es) => es.forEach((e) => {
+      if (!e.isIntersecting) return; io3.disconnect();
+      dl.classList.add('go'); cols.forEach(([st, k]) => { st.style.transform = `translateY(-${k}em)`; });
+    }), { threshold: 0.5 });
+    io3.observe(dl);
+  } else if (dl) dl.classList.add('static');
+
+  // Logo slideshow: the next haircut photo fades in every few seconds.
+  const slides = () => [...document.querySelectorAll('.bgshow img')];
+  let si = 0;
+  if (!reduce) setInterval(() => { const list = slides(); if (list.length < 2) return; si = (si + 1) % list.length; list.forEach((im, k) => im.classList.toggle('on', k === si)); }, 3500);
+
+  // Haircut photos: swipe or drag them; on their own they drift slowly and loop.
+  const track = document.querySelector('.cuts .track');
+  if (track) {
+    const half = () => track.scrollWidth / 2;
+    let hold = 0, dragging = false, sx = 0, sl = 0, moved = 0;
+    const pause = (ms) => { hold = performance.now() + ms; };
+    ['touchstart', 'wheel', 'keydown'].forEach((ev) => track.addEventListener(ev, () => pause(3500), { passive: true }));
+    track.addEventListener('pointerdown', (e) => { if (e.pointerType !== 'mouse') return; dragging = true; moved = 0; sx = e.clientX; sl = track.scrollLeft; track.classList.add('dragging'); track.setPointerCapture(e.pointerId); pause(1e9); });
+    track.addEventListener('pointermove', (e) => { if (!dragging) return; moved = Math.abs(e.clientX - sx); track.scrollLeft = sl - (e.clientX - sx); });
+    const end = () => { if (!dragging) return; dragging = false; track.classList.remove('dragging'); pause(3500); };
+    track.addEventListener('pointerup', end); track.addEventListener('pointercancel', end);
+    track.addEventListener('scroll', () => { const h = half(); if (h < 50) return; if (track.scrollLeft >= h) { track.scrollLeft -= h; sl -= h; } else if (track.scrollLeft <= 0) { track.scrollLeft += h; sl += h; } }, { passive: true });
+    const tile = () => (track.querySelector('img')?.getBoundingClientRect().width || 300) + 14;
+    document.querySelector('.cuts .prev').addEventListener('click', () => { pause(4000); track.scrollBy({ left: -tile(), behavior: 'smooth' }); });
+    document.querySelector('.cuts .next').addEventListener('click', () => { pause(4000); track.scrollBy({ left: tile(), behavior: 'smooth' }); });
+    requestAnimationFrame(() => { track.scrollLeft = 1; });
+    let acc = 0;
+    const drift = (t) => { if (t > hold && !reduce) { acc += 0.6; const n = Math.floor(acc); if (n) { track.scrollLeft += n; acc -= n; } } requestAnimationFrame(drift); };
+    requestAnimationFrame(drift);
+  }
+
+  // Slide-in on scroll (everything is visible without it).
+  if (!reduce && 'IntersectionObserver' in window) {
+    const rvs = [...document.querySelectorAll('.rv')];
+    rvs.forEach((el) => { if (el.getBoundingClientRect().top > innerHeight) el.classList.add('pre'); });
+    const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.remove('pre'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
+    rvs.forEach((el) => io.observe(el));
+
+    // The numbers count up the first time they come into view.
+    const io2 = new IntersectionObserver((es) => es.forEach((e) => {
+      if (!e.isIntersecting) return; io2.unobserve(e.target);
+      const el = e.target, to = +el.dataset.count, t0 = performance.now(), dur = to > 100 ? 2200 : 1200;
+      const tick = (t) => { const p = Math.min(1, (t - t0) / dur); el.textContent = Math.round(to * ease(p)).toLocaleString(); if (p < 1) requestAnimationFrame(tick); };
+      requestAnimationFrame(tick);
+    }), { threshold: 0.6 });
+    document.querySelectorAll('[data-count]').forEach((n) => io2.observe(n));
+  }
+})();
+</script>
+</body>
 </html>
